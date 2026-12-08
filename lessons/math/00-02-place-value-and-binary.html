@@ -163,7 +163,7 @@ print(&quot;测试通过&quot;)</code></pre>
 <label class="study-check"><input type="checkbox" class="self-check"> 能运行转换器，验证正常、边界与非法输入，并解释核心代码。</label>
 <p><strong>学习记录：</strong> 本课教材已提供，理解、独立计算和迁移能力均待验证。勾选是学习者自评，不是通过考核。第 1 课也保留待验证状态，不因继续学习而自动标记完成。</p>
 <p><strong>下一课：</strong> 模块 0 · 第 3 课《数系的扩展：自然数、整数、有理数、无理数、实数与复数》。将从现实计算为什么需要负数、分数、无理数和虚数出发，理解各类数如何逐层扩展。</p></section>
-<p><a href="00-01-numbers-units-number-line.html">← 上一课</a> · <a href="../math_foundations_full_course.html">返回课程总目录</a></p><p class="footnote">学习自评仅保存在当前浏览器；不保证跨设备同步。公式及示例为本课教学推演。</p></main><script>(()=>{
+<p><a href="00-01-numbers-units-number-line.html">← 上一课</a> · <a href="../math_foundations_full_course.html">返回课程总目录</a></p><p class="footnote">学习自评仅保存在当前浏览器；不保证跨设备同步。公式及示例为本课教学推演。</p><section id="next-chapter"><h2>继续学习</h2><div class="chapter-links"><a href="00-03.html">下一课：数系的扩展 →</a></div><p><a href="../math_foundations_full_course.html">返回课程总目录</a></p></section></main><script>(()=>{
 const $=id=>document.getElementById(id),buttons=[...$("bits").querySelectorAll("button")];
 function bitRender(){let value=0;const active=[];buttons.forEach(b=>{const on=b.getAttribute("aria-pressed")==="true";b.querySelector("strong").textContent=on?"1":"0";if(on){const w=Number(b.dataset.weight);value+=w;active.push(w);}});$("bit-result").textContent=buttons.map(b=>b.querySelector("strong").textContent).join("")+"₂ = "+(active.join(" + ")||"0")+" = "+value+"₁₀ = "+value.toString(16).toUpperCase().padStart(2,"0")+"₁₆";}
 buttons.forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));bitRender();}));

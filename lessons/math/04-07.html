@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>04-07 卡特兰数：合法括号、路径限制与递推</title><link rel="stylesheet" href="../../assets/math-chapter.css"><link rel="stylesheet" href="../../assets/lesson-navigation.css"></head><body data-chapter="04-07"><div id="learning-hub-bar" role="navigation" aria-label="课程导航" data-course-id="math-foundations-04-07"><a class="hub-return" href="../../index.html#library">← 返回学习中心</a><span class="hub-title">数学基础 · 04-07</span><button type="button" class="hub-complete" hidden>标记学完</button></div><nav aria-label="学习导航"><a href="#s1">全景</a><a href="#s2">历史背景</a><a href="#s3">实际场景</a><a href="#s4">数学原理</a><a href="#s5">手算</a><a href="#s6">图像与结构</a><a href="#s7">变化规律</a><a href="#s8">工程应用</a><a href="#s9">练习</a><a href="#s10">掌握检查</a></nav><main><header class="hero"><div class="eyebrow">数学基础与函数应用 · 模块 4 · 第 7 课</div><h1>卡特兰数：合法括号、路径限制与递推</h1><div class="chapter-links"><a href="04-06.html">← 04-06 容斥原理、补集计数与带限制的组合</a><a href="../math_foundations_full_course.html">课程总目录</a><a href="04-08.html">04-08 斯特林数、贝尔数与集合划分 →</a></div><p class="lead">七步教学 · 手算推导 · 三圈场景验证</p></header><section id="s1"><h2>本课全景</h2><p>编辑器需要判断括号是否匹配。3 对括号有五种合法排列：((()))、(()())、(())()、()(())、()()()。若仅知道有 3 个左括号和 3 个右括号，有 C₆³=20 种位置选择；为什么其中只有 5 种合法？</p></section>
+<section id="s2"><h2>第一步 历史背景</h2><p>卡特兰数（Catalan number）广泛出现于括号匹配、树结构、多边形划分和限制路径等问题。许多看似不同的任务共享同一种递归分解结构。</p></section>
+<section id="s3"><h2>第二步 实际场景</h2><p>合法括号串要求总共 n 个左、n 个右括号；从左向右扫描，任意前缀左括号数不能少于右括号数，最终二者相等。将左括号视为 +1、右括号为 −1，便转化为起点高度 0、始终非负、终点高度 0 的路径。</p></section>
+<section id="s4"><h2>第三步 数学原理与推导</h2><p>先数所有平衡总数 C(2n,n)。坏路径第一次下降到 −1 时，把截至该位置的 +1 与 −1 互换，得到一条最终高度 2 的路径（n+1 个 +1，n−1 个 −1）；逆变换取第一次到 +1 的前缀反射，因此一一对应。坏路径数为 C(2n,n−1)。相减并整理：</p><div class="math-formula" data-latex="C_n=\binom{2n}{n}-\binom{2n}{n-1}=\frac{1}{n+1}\binom{2n}{n}"><code>C_n=\binom{2n}{n}-\binom{2n}{n-1}=\frac{1}{n+1}\binom{2n}{n}</code></div><p>此处 Cₙ 是卡特兰数，不是组合数 Cₙᵐ。C₀=1（空串）。另一个推导：合法串以左括号开头，与它匹配的右括号将串分成内部 i 对和外部 n−1−i 对两个合法子串，内部外部可独立组合。</p><div class="math-formula" data-latex="C_n=\sum_{i=0}^{n-1}C_iC_{n-1-i}\quad(n\geq1)"><code>C_n=\sum_{i=0}^{n-1}C_iC_{n-1-i}\quad(n\geq1)</code></div></section>
+<section id="s5"><h2>第四步 手算过程</h2><p>例 1：n=2，C₂=C₄²/3=6/3=2，合法 (())、()()。例 2：n=3，C₃=C₆³/4=20/4=5。递推验算 C₃=C₀C₂+C₁C₁+C₂C₀=2+1+2=5。例 3：n=4，C₄=C₈⁴/5=70/5=14。例 4：从 (0,0) 走到 (3,3)，每次向右或向上，要求任意前缀向右次数≥向上次数；将右看成左括号、上看成右括号，恰有 5 条合法路径。</p></section>
+<section id="s6"><h2>第五步 可视化与图像性质</h2><div class="table-scroll"><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>C(2n,n)</td><td>1</td><td>2</td><td>6</td><td>20</td><td>70</td><td>252</td></tr><tr><td>卡特兰 Cₙ</td><td>1</td><td>1</td><td>2</td><td>5</td><td>14</td><td>42</td></tr></tbody></table></div><p>路径图示：<code>(())</code> 对应高度 0→1→2→1→0；<code>())(</code> 对应 0→1→0→−1→0，经过负高度，因此非法。两者总左右数量相同，差别在前缀约束。</p><div class="math-visual" data-chapter-visual="04-07"></div></section>
+<section id="s7"><h2>第六步 变化规律与适用边界</h2><p>卡特兰数离散增长，约为 4ⁿ/(√π·n^(3/2))（渐近近似，需后续分析理论）；直接枚举很快失去可行性。不要把所有括号问题都套卡特兰数：混合多种括号类型、限定最大深度或固定前缀时，计数规则会变化。合法性检查可用栈或深度计数，计数则用组合公式或动态规划。</p></section>
+<section id="s8"><h2>第七步 工程应用与三圈验证</h2><p>用乘法公式和递推交叉验证，并枚举小规模平衡串检查。</p><pre><code>from math import comb
+from itertools import combinations
+
+def cat(n): return comb(2*n,n)//(n+1)
+def valid(s):
+    h=0
+    for c in s:
+        h += 1 if c==&quot;(&quot; else -1
+        if h&lt;0:return False
+    return h==0
+for n in range(5):
+    count=0
+    for pos in combinations(range(2*n),n):
+        p=set(pos)
+        count+=valid(&quot;&quot;.join(&quot;(&quot; if i in p else &quot;)&quot; for i in range(2*n)))
+    assert count==cat(n)
+print([cat(i) for i in range(6)])</code></pre><p>三圈：列举 3 对括号 → 用路径反射与递推证明 → 用程序核对不同 n。它也是动态规划、树与解析器学习的桥梁。</p></section>
+<section id="s9"><h2>课后练习</h2><p>独立完成后再展开参考答案。</p><ol start="1"><li>求 4 对括号的合法排列数。</li><li>为什么 <code>())(()</code> 不合法？</li><li>用递推求 C₄。</li><li>4×4 方格中向右或向上各走 4 步且右步前缀不少于上步，有多少条路径？</li></ol><details><summary>参考答案（完成练习后展开）</summary><ol start="1"><li>C₈⁴/5=14。</li><li>第三个字符后右括号数超过左括号数，前缀高度为负。</li><li>C₄=C₀C₃+C₁C₂+C₂C₁+C₃C₀=5+2+2+5=14。</li><li>14 条，与 4 对合法括号一一对应。</li></ol></details></section>
+<section id="s10"><h2>掌握检查</h2><label class="check-item"><input class="self-check" type="checkbox"> <span>能识别题目计数对象与约束。</span></label><label class="check-item"><input class="self-check" type="checkbox"> <span>能独立推导、手算并检查重复计数。</span></label><label class="check-item"><input class="self-check" type="checkbox"> <span>能处理变式，用小规模枚举验证。</span></label><p>掌握状态：待验证。</p></section><section><h2>继续学习</h2><div class="chapter-links"><a href="04-06.html">← 04-06 容斥原理、补集计数与带限制的组合</a><a href="../math_foundations_full_course.html">课程总目录</a><a href="04-08.html">04-08 斯特林数、贝尔数与集合划分 →</a></div><p class="footnote">自评只保存在当前浏览器，不表示已通过掌握检验。Python 例子供自行运行核对。</p></section></main><script defer src="../../assets/math-chapter.js"></script><script defer src="../../assets/lesson-navigation.js"></script></body></html>
