@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>第 2 课 十进制、位值制与二进制</title><style>
+:root{--bg:#f6f7f4;--paper:#fff;--ink:#20313c;--muted:#576973;--line:#d8e1df;--blue:#225f89;--teal:#116e68;--wash:#eaf1f5;--soft:#eef4f2;--warm:#fff1e6;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.9}
+main{max-width:1100px;margin:0 auto;padding:0 24px 70px;min-width:0}a{color:var(--blue);text-underline-offset:4px;overflow-wrap:anywhere}p{margin:.8em 0}strong{color:#143244}h1,h2,h3,h4{line-height:1.4;letter-spacing:-.015em}h1{font-size:clamp(31px,5.2vw,52px);max-width:920px;margin:12px 0 22px}h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 20px}h3{font-size:22px;margin:28px 0 12px}h4{font-size:18px;margin:18px 0 8px}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--line)}.eyebrow,.section-no{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.08em}.section-no{display:block;margin-bottom:9px}.lead{font-size:20px;color:#405c69;max-width:950px}.caption,.muted{color:var(--muted);font-size:14px}
+section{padding:38px 0;border-bottom:1px solid var(--line);min-width:0;scroll-margin-top:18px}section:last-child{border-bottom:0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}code{background:#e9eff1;border-radius:4px;padding:2px 5px;font-size:.93em;overflow-wrap:anywhere}pre{padding:18px;background:#163041;color:#f4f7f8;border-radius:9px;overflow:auto;font-size:14px;line-height:1.8;max-width:100%}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal;color:inherit}
+.formula{padding:15px 18px;background:white;border-left:3px solid var(--teal);font-size:20px;overflow-wrap:anywhere;margin:17px 0}.callout{padding:18px 22px;background:var(--wash);border-left:4px solid var(--blue);margin:22px 0;border-radius:0 9px 9px 0}.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}.warm{background:var(--warm);border-left-color:#a5642a}.green{background:#eaf4ec;border-left-color:var(--teal)}
+.card{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:11px;margin:20px 0;min-width:0}.card h3:first-child{margin-top:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid2>.card{margin:0}
+.table-scroll{overflow-x:auto;max-width:100%;margin:18px 0;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e1e7e5}th{background:#edf3f3;font-weight:700}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border:1px solid #c5d5d8;padding:3px 10px;border-radius:30px;font-size:13px;margin:2px 6px 2px 0;color:#42616b}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.controls label{font-size:14px;font-weight:650;min-width:0}.controls label input,.controls label select{display:block;margin-top:5px;max-width:100%}
+input,select,button{font:inherit}input,select{border:1px solid #9cafb6;border-radius:7px;padding:9px 11px;background:#fff;color:var(--ink);min-width:0;max-width:100%}input[type=number]{width:150px}select{min-width:110px}button{border:1px solid #afc0c6;border-radius:7px;background:#fff;color:var(--ink);font-size:14px;font-weight:650;padding:10px 14px;min-height:42px;cursor:pointer}button:hover{background:#edf3f8;border-color:var(--blue)}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #70a5cf;outline-offset:3px}
+.numberline{width:100%;height:auto;display:block;max-width:820px;margin:12px auto}.numberline text{font-family:system-ui,"Microsoft YaHei",sans-serif}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px}.step b{display:block;color:var(--teal);margin-bottom:5px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px}.module .num{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.06em}.module strong{display:block;font-size:16px;margin:4px 0}.module p{font-size:14px;color:var(--muted);margin:0}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:14px 0;padding:0 18px}summary{padding:13px 0;cursor:pointer;font-weight:650}details .detail-content{padding:0 0 16px}
+.result{padding:13px 15px;background:#edf4f2;border-radius:8px;margin-top:12px;min-height:46px}.checklist li{margin:8px 0}.footnote{font-size:13px;color:var(--muted)}
+nav[aria-label="学习导航"]{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 24px;margin:auto;max-width:1100px}
+@media(max-width:700px){main{padding:0 17px 48px}body{font-size:16px}.hero{padding:30px 0 24px}.lead{font-size:18px}section{padding:30px 0}.grid2,.steps,.module-grid{grid-template-columns:1fr}.card{padding:16px}.formula{font-size:18px}.callout{padding:16px}th,td{padding:10px 11px}.controls label{flex:1 1 130px}.controls input,.controls select{width:100%}nav[aria-label="学习导航"]{padding:10px 17px;gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0}.bits button{min-width:0;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:6px}.bits button span{font-size:12px;color:var(--muted)}.bits button strong{font-size:23px}.bits button[aria-pressed=true]{background:var(--soft);border-color:var(--teal)}.study-check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.study-check input{margin-top:6px;flex-shrink:0}.exercise{padding-left:8px}@media(max-width:430px){.bits{gap:3px}.bits button{padding:7px 1px}.bits button span{font-size:10px}.bits button strong{font-size:18px}}
+</style><link rel="stylesheet" href="../../assets/lesson-navigation.css"></head><body>
+<div id="learning-hub-bar" role="navigation" aria-label="课程导航" data-course-id="math-foundations-00-02"><a class="hub-return" href="../../index.html#library">← 返回学习中心</a><span class="hub-title">数学基础 · 第 2 课</span><button type="button" class="hub-complete" hidden>标记学完</button></div>
+<nav aria-label="学习导航"><a href="../math_foundations_full_course.html">课程总览</a><a href="#overview">全景</a><a href="#history">历史背景</a><a href="#scenario">实际场景</a><a href="#principle">数学原理</a><a href="#manual">手算训练</a><a href="#visual">可视化实验</a><a href="#patterns">变化规律</a><a href="#engineering">工程应用</a><a href="#practice">课后练习</a><a href="#review">复习</a></nav>
+<main><header class="hero"><div class="eyebrow">数学基础与函数应用 · 模块 0 · 第 2 课</div><h1>十进制、位值制与二进制</h1><p class="lead">从计数器的 13 次点击出发，理解位权、进制转换与数字存储，再用八位开关和 Python 验证。</p><p><a href="00-01-numbers-units-number-line.html">← 上一课：数字、数量、单位与数轴</a> · <a href="../math_foundations_full_course.html">课程总目录</a></p></header>
+<section id="overview"><h2>本课全景：同一个数，为什么有不同写法？</h2><p><strong>本课目标：</strong> 从零基础理解进制与位权，能够手算十进制、二进制、八进制、十六进制的非负整数转换，解释位数与表示范围的关系，再用程序验证。建议学习 45–60 分钟，可分两次完成。</p>
+<p>假设一个计数器记录了 13 次点击。屏幕上显示 13，而计算机可以用二进制 1101 表示这个整数。两种写法描述的数量完全一样；变化的是记数规则，不是数量。</p>
+<div class="formula" role="math">(13)₁₀ = (1101)₂ = (15)₈ = (D)₁₆</div>
+<div class="table-scroll"><table><thead><tr><th>场景环节</th><th>输入或结果</th><th>要学的知识</th></tr></thead><tbody><tr><td>人类输入</td><td>13</td><td>数字、数值、基数</td></tr><tr><td>按位展开</td><td>8 + 4 + 1</td><td>位权、幂、进位</td></tr><tr><td>二进制表示</td><td>1101</td><td>除二取余与按权展开</td></tr><tr><td>固定位数存储</td><td>00001101</td><td>bit、无符号整数范围</td></tr><tr><td>还原显示</td><td>13</td><td>逆向计算与验证</td></tr></tbody></table></div>
+<p>本课的三圈任务：第一圈手算 13 的双向转换；第二圈用 8 个二进制位表示计数器，并分析边界；第三圈编写进制转换器，验证合法输入、非法数字和位数限制。负数的补码、字符编码和浮点数在后续章节细讲。</p></section>
+<section id="history"><h2>第一步 历史背景：为什么需要进位制？</h2><p>假如仓库有 305 件商品，每件都画一道刻痕，就要写 305 道。把十个单件捆成一组、十组再捆成一个百件组，就能简洁地记录为 3 个百、0 个十、5 个一。</p>
+<p>十进位值记数法经过长期发展，印度—阿拉伯数字体系使 0 与位值表示广泛传播。十进制与手指数数的习惯有关，但不是数学唯一的选择。古代巴比伦的六十进制传统也提醒我们：基数可以不同。时间中的 60 秒、60 分钟就是熟悉的分组方式。</p>
+<p>数字电路则容易把一定范围的电压等物理状态抽象为两种逻辑状态 0 和 1，并用组合电路完成运算。二进制非常适合这种表示，但不是唯一可能的计算机设计。逻辑 0、1 是抽象值，不是说所有器件都只使用同样的两个电压。</p></section>
+<section id="scenario"><h2>第二步 实际场景：十进制购物与二进制计数</h2><p>先观察十进制进位。个位从 0 数到 9，下一次增加 1 时，个位无法写 10，于是个位变为 0，十位增加 1。十位每一个 1 代表十个一。</p>
+<div class="table-scroll"><table><thead><tr><th>十进制</th><th>二进制</th><th>观察</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>无数量</td></tr><tr><td>1</td><td>1</td><td>一个位可以表示的最大数字</td></tr><tr><td>2</td><td>10</td><td>二进制个位满 2，向左进 1</td></tr><tr><td>3</td><td>11</td><td>两个不同位权的 1</td></tr><tr><td>4</td><td>100</td><td>两位满了，出现第三位</td></tr><tr><td>7</td><td>111</td><td>三位全为 1</td></tr><tr><td>8</td><td>1000</td><td>进到第四位</td></tr><tr><td>13</td><td>1101</td><td>8 + 4 + 1</td></tr></tbody></table></div>
+<p>关键区别：十进制逢十进一，二进制逢二进一。二进制的 10 不是十，而是十进制的 2。下标 2、10 表示进制基数，不是乘数。</p></section>
+<section id="principle"><h2>第三步 数学原理：基数、位权和幂</h2><p><strong>基数（base）</strong> 是每一位可用的不同数字的个数。基数为 b 的常见位置记数系统，每位数字的数值必须介于 0 和 b−1（含两端）。<strong>位权（place value）</strong> 是某一位上的 1 所代表的数量。</p>
+<p>先补一个幂的概念：10³ 表示 10×10×10，2³ 表示 2×2×2；正数的零次幂等于 1。右边第一位代表 b⁰，左移一位，权重乘以 b。</p>
+<div class="table-scroll"><table><thead><tr><th>十进制数 305</th><th>百位</th><th>十位</th><th>个位</th></tr></thead><tbody><tr><td>数字</td><td>3</td><td>0</td><td>5</td></tr><tr><td>位权</td><td>100</td><td>10</td><td>1</td></tr><tr><td>贡献</td><td>300</td><td>0</td><td>5</td></tr></tbody></table></div>
+<div class="formula" role="math">305 = 3×10² + 0×10¹ + 5×10⁰</div>
+<div class="table-scroll"><table><thead><tr><th>二进制数 1101</th><th>第 4 位</th><th>第 3 位</th><th>第 2 位</th><th>第 1 位</th></tr></thead><tbody><tr><td>数字</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>位权</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td>贡献</td><td>8</td><td>4</td><td>0</td><td>1</td></tr></tbody></table></div>
+<div class="formula" role="math">(1101)₂ = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 13</div>
+<p>为什么位权是幂？因为每向左一位，计数单位扩大 b 倍：1 → b → b² → b³。将每一位的数字乘以其位权并相加，就是该数的十进制数值。</p>
+<div class="formula" role="math">N = d₀b⁰ + d₁b¹ + ··· + dₖ₋₁bᵏ⁻¹</div>
+<p>这里 N 是数值，b 是基数（整数且至少为 2），k 是位数，i 是从右向左的位索引，dᵢ 是该位数字。Σ（求和符号）表示把指定范围的项相加。这里的指数 i 是位置编号，不是虚数单位。</p>
+<p><strong>0 的占位意义：</strong> 101₂ = 5，而 11₂ = 3。中间的 0 不能随便删除，否则左侧 1 的位权变了；最左边额外补 0 不改变非负整数的数值。</p></section>
+<section id="manual"><h2>第四步 手算训练：进制转换与二进制运算</h2><h3>方法一：二进制转十进制——按权展开</h3>
+<div class="formula" role="math">(101101)₂ = 32 + 0 + 8 + 4 + 0 + 1 = 45</div>
+<p>从右向左编号 0、1、2……，给每位标记 1、2、4、8、16、32……，只累加值为 1 的位置对应的位权。</p>
+<h3>方法二：十进制转二进制——除二取余</h3>
+<p>把 13 除以 2，得到商 6、余数 1。余数说明个位是 1；剩余的 6 是更高位组成的数。继续处理商，直到商为 0。</p>
+<div class="table-scroll"><table><thead><tr><th>被除数</th><th>除数</th><th>商</th><th>余数</th></tr></thead><tbody><tr><td>13</td><td>2</td><td>6</td><td>1</td></tr><tr><td>6</td><td>2</td><td>3</td><td>0</td></tr><tr><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p><strong>倒着读取余数</strong>：从最后一行到第一行得到 1101₂。因为第一次取出的余数是最低位，而通常写数字时先写最高位。</p>
+<p>推导：13 = 2×6+1；6 = 2×3+0；3 = 2×1+1。将后式不断代入前式，就得到 13 = 1×8+1×4+0×2+1。一般地，N = bq+r，且 0≤r&lt;b，因此 r 唯一确定最低位，q 表示剩余高位。这也解释了算法为何能推广到其他基数。</p>
+<h3>方法三：更换例子，独立验证 305</h3>
+<div class="table-scroll"><table><thead><tr><th>被除数</th><th>商（除以 2）</th><th>余数</th></tr></thead><tbody><tr><td>305</td><td>152</td><td>1</td></tr><tr><td>152</td><td>76</td><td>0</td></tr><tr><td>76</td><td>38</td><td>0</td></tr><tr><td>38</td><td>19</td><td>0</td></tr><tr><td>19</td><td>9</td><td>1</td></tr><tr><td>9</td><td>4</td><td>1</td></tr><tr><td>4</td><td>2</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<div class="formula" role="math">(305)₁₀ = (100110001)₂ = 256 + 32 + 16 + 1</div>
+<h3>方法四：八进制、十六进制与分组</h3>
+<div class="table-scroll"><table><thead><tr><th>进制</th><th>数字符号</th><th>进位条件</th><th>常见场景</th></tr></thead><tbody><tr><td>二进制（2）</td><td>0、1</td><td>满 2 进 1</td><td>数字电路、位操作</td></tr><tr><td>八进制（8）</td><td>0–7</td><td>满 8 进 1</td><td>Unix 文件权限</td></tr><tr><td>十进制（10）</td><td>0–9</td><td>满 10 进 1</td><td>生活计数</td></tr><tr><td>十六进制（16）</td><td>0–9、A–F</td><td>满 16 进 1</td><td>内存、颜色、字节显示</td></tr></tbody></table></div>
+<p>A、B、C、D、E、F 分别表示十进制的 10、11、12、13、14、15。注意 8 不是合法八进制数字，2 不是合法二进制数字。</p>
+<p>以 45 为例，101101₂ 从右向左每 3 位一组是 101 | 101，分别等于 5、5，因此为 55₈。每 4 位分组是 0010 | 1101（左补零），分别等于 2、13，因此为 2D₁₆。原因是 8=2³、16=2⁴；三位二进制的权重正好跨一个八进制位，四位正好跨一个十六进制位。</p>
+<div class="formula" role="math">(2D)₁₆ = 2×16 + 13 = 45 = (55)₈</div>
+<h3>方法五：二进制加减法</h3>
+<p>加法规则：0+0=0，0+1=1，1+0=1，1+1=10₂。三项 1+1+1=11₂。仍然从个位开始计算，进位计入下一位。</p>
+<pre><code>   1101  (13)
++  0011  (3)
+-------
+  10000  (16)</code></pre>
+<p>逐列：个位 1+1=10₂，写 0 进 1；次位 0+1+1=10₂，写 0 进 1；第三位 1+0+1=10₂，第四位同理，最后最高位再写 1。</p>
+<p>减法遇到 0−1，要从高位借 1；借来的 1 在当前位等于 2，所以 10₂−1₂=1₂。例：1000₂−0011₂=0101₂（8−3=5）。注意不能把二进制的借位当作十进制的借 10。</p>
+<h3>扩展观察：小数点右侧的位权</h3>
+<p>二进制的小数部分从左往右是 2⁻¹、2⁻²、2⁻³……，即 1/2、1/4、1/8……。负指数表示倒数。</p>
+<div class="formula" role="math">(0.101)₂ = 1/2 + 0/4 + 1/8 = 0.625</div>
+<p>十进制小数转二进制可反复乘 2 取整数部分：0.625×2=1.25（取 1，余 0.25）；0.25×2=0.5（取 0）；0.5×2=1.0（取 1）。从上到下读取 101，得到 0.101₂。部分小数如 0.1 无法用有限个二进制位精确表示；浮点数详见模块 0 后续课程。</p></section>
+<section id="visual"><h2>第五步 可视化：8 个开关与 256 种状态</h2><p>把 8 个二进制位想象成八个可开关的位置。开代表 1，关代表 0；每个位置的权重不同。这里的开关仅表示逻辑值，不是实际电路的完整模型。</p>
+<div class="table-scroll"><table><thead><tr><th>位索引</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr></thead><tbody><tr><td>位权</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td>状态</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>贡献</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td><td>4</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>结果 00001101₂ = 13。如果只打开最高位，结果就是 128；如果全部打开，结果是 255。可以用纸画 8 个方格，自由改变开关并把位权相加。</p>
+<p><strong>图解观察：</strong> 从 1 位到 8 位，每增加一位，状态空间翻倍（2、4、8、16、32、64、128、256）。这就是以后指数函数、排列组合的一个直观起点。GitHub 版本还提供可点击的八位开关和进制转换实验。</p><div class="card"><h3>交互实验 A：点击八个二进制位</h3><p>每个按钮代表一个位置，显示它的位权。点击切换 0 和 1，观察数值与表示范围。初始为 13。</p><div class="bits" id="bits"><button type="button" data-weight="128" aria-pressed="false"><span>128</span><strong>0</strong></button><button type="button" data-weight="64" aria-pressed="false"><span>64</span><strong>0</strong></button><button type="button" data-weight="32" aria-pressed="false"><span>32</span><strong>0</strong></button><button type="button" data-weight="16" aria-pressed="false"><span>16</span><strong>0</strong></button><button type="button" data-weight="8" aria-pressed="true"><span>8</span><strong>1</strong></button><button type="button" data-weight="4" aria-pressed="true"><span>4</span><strong>1</strong></button><button type="button" data-weight="2" aria-pressed="false"><span>2</span><strong>0</strong></button><button type="button" data-weight="1" aria-pressed="true"><span>1</span><strong>1</strong></button></div><div id="bit-result" class="result" aria-live="polite"></div><p class="footnote">只改变位值，不改变位权。先预测，再操作；该实验不自动判定你的掌握程度。</p><button type="button" id="bit-reset">恢复 13</button></div>
+<div class="card"><h3>交互实验 B：十进制整数转换与除法过程</h3><form id="base-form"><div class="controls"><label>十进制非负整数<input id="decimal" type="number" min="0" max="65535" step="1" value="305" required></label><label>目标基数<select id="base"><option value="2">2 · 二进制</option><option value="8">8 · 八进制</option><option value="16">16 · 十六进制</option><option value="3">3 · 三进制</option></select></label><button type="submit" class="primary">转换</button></div></form><div class="result" id="base-result" aria-live="polite"></div><div class="table-scroll"><table><thead><tr><th>被除数</th><th>除数</th><th>商</th><th>余数 / 符号</th></tr></thead><tbody id="division"></tbody></table></div><p class="footnote">本实验只演示 0–65535 的非负整数。按表格从下向上读取余数，0 单独表示为 0。</p></div></section>
+<section id="patterns"><h2>第六步 变化规律：位数、范围与复杂度</h2><p>bit（比特）是二进制信息单位；一个二进制位可以表示两种状态。8 个 bit 构成通常意义上的 1 byte（字节）。n 个独立二进制位共有 2×2×…×2 = 2ⁿ 种组合，其中包括全零状态。</p>
+<div class="formula" role="math">状态数 = 2ⁿ；无符号整数范围：0 到 2ⁿ − 1</div>
+<div class="table-scroll"><table><thead><tr><th>位数</th><th>状态数</th><th>无符号最小值</th><th>无符号最大值</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>0</td><td>1</td></tr><tr><td>2</td><td>4</td><td>0</td><td>3</td></tr><tr><td>4</td><td>16</td><td>0</td><td>15</td></tr><tr><td>8</td><td>256</td><td>0</td><td>255</td></tr><tr><td>16</td><td>65,536</td><td>0</td><td>65,535</td></tr><tr><td>32</td><td>4,294,967,296</td><td>0</td><td>4,294,967,295</td></tr></tbody></table></div>
+<p>为什么 8 位无符号最大值不是 256？因为 0 已经占用一种状态，所有位都为 1 时，位权和为 128+64+32+16+8+4+2+1=255。256 的二进制表示是 100000000，需要 9 位。是否截断、报错或扩展位数取决于具体数据类型与运算规则。</p>
+<p>一般基数 b 的 k 位无符号数共有 bᵏ 种状态，范围从 0 到 bᵏ−1。对于正整数 N，所需二进制位数 k 满足 2ᵏ⁻¹ ≤ N &lt; 2ᵏ；等价于向下取整 log₂N 再加 1。0 按通常数字写法占 1 位。对数与取整会在后续函数模块正式推导。</p>
+<p>除二取余每轮把正整数缩小约一半，需要与二进制位数同数量级的步骤。这里按基本整数运算次数计，通常记为 O(log N)；若考虑任意精度大整数的逐位运算成本，不能直接把每次除法视为恒定成本。</p></section>
+<section id="engineering"><h2>第七步 工程应用：亲自实现一个进制转换器</h2><p>现实中的应用：十六进制颜色 #FF0000 表示 RGB 三通道（红 255、绿 0、蓝 0）；Linux 权限中的八进制 755 对应 111、101、101 三组读写执行权限；AI 计算也要将数值编码成有限位数，但浮点格式与整数格式不同。8 位量化通常使用有限编码状态并配合缩放等规则，不能简单等同于 0–255 的原始整数。</p>
+<p><strong>任务：</strong> 输入任意非负整数 N 和基数 b（本例支持 2 到 16），输出转换结果；再把字符串还原为十进制。先实现数学规则，不直接调用内置进制转换。</p>
+<pre><code>DIGITS = &quot;0123456789ABCDEF&quot;
+
+def encode(n: int, base: int) -&gt; str:
+    if type(n) is not int or n &lt; 0:
+        raise ValueError(&quot;需要非负整数&quot;)
+    if type(base) is not int or not 2 &lt;= base &lt;= 16:
+        raise ValueError(&quot;基数必须在 2 到 16 之间&quot;)
+    if n == 0:
+        return &quot;0&quot;
+    out = []
+    while n &gt; 0:
+        n, r = divmod(n, base)
+        out.append(DIGITS[r])
+    return &quot;&quot;.join(reversed(out))
+
+def decode(s: str, base: int) -&gt; int:
+    if type(base) is not int or not 2 &lt;= base &lt;= 16:
+        raise ValueError(&quot;基数必须在 2 到 16 之间&quot;)
+    s = s.strip().upper()
+    if not s:
+        raise ValueError(&quot;输入不能为空&quot;)
+    value = 0
+    for ch in s:
+        d = DIGITS.find(ch)
+        if not 0 &lt;= d &lt; base:
+            raise ValueError(f&quot;非法数字：{ch}&quot;)
+        value = value * base + d
+    return value
+
+for n in (0, 13, 45, 255, 256, 305):
+    for b in (2, 8, 10, 16):
+        assert decode(encode(n, b), b) == n
+
+assert encode(13, 2) == &quot;1101&quot;
+assert encode(305, 2) == &quot;100110001&quot;
+assert encode(45, 16) == &quot;2D&quot;
+assert decode(&quot;FF&quot;, 16) == 255
+
+try:
+    decode(&quot;102&quot;, 2)
+except ValueError:
+    print(&quot;非法输入被拒绝&quot;)
+else:
+    raise AssertionError(&quot;应当拒绝非法输入&quot;)
+
+print(encode(305, 2), decode(&quot;100110001&quot;, 2))
+print(&quot;测试通过&quot;)</code></pre>
+<p>将代码保存成 base_converter.py，在已安装 Python 的 PowerShell 终端运行 <code>python base_converter.py</code>。预期依次看到“非法输入被拒绝”、“100110001 305”、“测试通过”。此处给出的是预期输出，须以自己的实际运行结果验证。</p>
+<p><code>divmod(n, base)</code> 一次获得商与余数；<code>out.append</code> 依次保存从低位到高位的数字；<code>reversed</code> 把它们倒序。解码时 <code>value = value * base + d</code> 相当于把此前数字整体左移一位再加入新数字，例如处理 1101：0 → 1 → 3 → 6 → 13。</p>
+<p>真实开发可以再对照 Python 的 <code>bin(305)</code>、<code>oct(45)</code>、<code>hex(45)</code>、<code>int('1101', 2)</code>。这些函数输出的前缀 0b、0o、0x 表示进制；它们不是数字本体。本练习自定义解析器不接收前缀和负号。</p></section>
+<section id="practice"><h2>回到完整场景：三圈挑战与课后练习</h2><p><strong>第一圈（完整示范后独立做）：</strong> 不用计算器，把 23 转成二进制，再按位权展开验证还原为 23。</p>
+<p><strong>第二圈（变化条件）：</strong> 8 位无符号计数器记录点击数。它从 254 增加到 255，再增加一次。写出 254、255、256 的二进制，并解释为什么 256 不能放进同一个 8 位无符号表示；如果规定超出后模 256 回绕，显示的数值是什么？</p>
+<p><strong>第三圈（工程验证）：</strong> 运行转换器，新增基数 3 的往返测试（例如 20），并检查空输入、二进制的 102 和不合法基数。用手算验证一个测试结果。逐步减少提示，不把复制代码视为掌握。</p>
+<h3>课后练习</h3>
+<p>请先独立完成，再展开参考答案。至少写出计算过程，而不是只写最终结果。</p>
+<p class="exercise">1. 解释 305 中的 0 为什么不能删，二进制 001101 中的前导 0 为什么可以删。</p>
+<p class="exercise">2. 手算 10110₂ 转换成十进制。</p>
+<p class="exercise">3. 用除二取余法把 23 转成二进制，并解释倒序的原因。</p>
+<p class="exercise">4. 将 11101101₂ 转为八进制和十六进制，再验算十进制。</p>
+<p class="exercise">5. 手算 1011₂ + 0110₂，并解释每一次进位。</p>
+<p class="exercise">6. 将 0.375₁₀ 转成二进制小数，再还原为十进制。</p>
+<p class="exercise">7. 8 位无符号整数最大值是多少？256 需要几位？为什么？</p>
+<p class="exercise">8. 如果一个整数从 13 变成 26，二进制写法如何变化？解释乘 2 与左移的关系，并说明固定 4 位的限制。</p>
+<h3>参考答案</h3>
+<details><summary>查看第 1～3 题答案</summary><div class="detail-content"><p>1. 305 的 0 占据十位；删掉得到 35，百位的 3 变成十位。001101 的最左边两个 0 贡献为 0，删去并不改变其他位的位权。</p><p>2. 10110₂ = 16+0+4+2+0 = 22。</p><p>3. 23÷2=11 余 1；11÷2=5 余 1；5÷2=2 余 1；2÷2=1 余 0；1÷2=0 余 1。倒序为 10111₂，展开 16+4+2+1=23。第一次取出的是最低位，因此最后倒着写。</p></div></details>
+<details><summary>查看第 4～6 题答案</summary><div class="detail-content"><p>4. 八进制分组 011 | 101 | 101，得 355₈；十六进制分组 1110 | 1101，得 ED₁₆。十进制为 128+64+32+8+4+1=237；3×64+5×8+5=237；14×16+13=237。</p><p>5. 1011₂ + 0110₂ = 10001₂，即 11+6=17。个位 1+0=1；次位 1+1=10₂ 写 0 进 1；第三位 0+1+1=10₂；第四位 1+0+1=10₂，最后写最高位 1。</p><p>6. 0.375×2=0.75，取 0；0.75×2=1.5，取 1；0.5×2=1.0，取 1。得 0.011₂ = 1/4+1/8=0.375。</p></div></details>
+<details><summary>查看第 7～8 题及挑战答案</summary><div class="detail-content"><p>7. 8 位有 2⁸=256 种状态，范围 0–255；256=2⁸，需要 9 位。</p><p>8. 13=1101₂，26=11010₂。无位数限制时非负整数乘 2 等同于末尾补 0；固定 4 位不能完整表示 26，如果只保留低 4 位则为 1010₂=10。</p><p>挑战第二圈：254=11111110₂，255=11111111₂，256=100000000₂。若规定按模 256 回绕，255+1 显示 0；其他实现也可能报错或使用更宽的类型。</p><p>挑战第三圈：20=202₃（2×9+0×3+2），可加上 <code>assert encode(20, 3) == '202'</code>。空串、非法数字和基数应触发 ValueError。</p></div></details></section>
+<section id="review"><h2>本课掌握标准与下一课</h2><label class="study-check"><input type="checkbox" class="self-check"> 能解释基数、数字、数值、位权、进位及 0 的占位作用。</label>
+<label class="study-check"><input type="checkbox" class="self-check"> 能独立手算非负整数的双向进制转换，并解释算法原因。</label>
+<label class="study-check"><input type="checkbox" class="self-check"> 能将二进制按 3 位、4 位分组转换为八进制和十六进制。</label>
+<label class="study-check"><input type="checkbox" class="self-check"> 能完成二进制加减法并辨认位数边界。</label>
+<label class="study-check"><input type="checkbox" class="self-check"> 能推导 n 位无符号整数范围，解释 256 种状态与最大值 255 的区别。</label>
+<label class="study-check"><input type="checkbox" class="self-check"> 能运行转换器，验证正常、边界与非法输入，并解释核心代码。</label>
+<p><strong>学习记录：</strong> 本课教材已提供，理解、独立计算和迁移能力均待验证。勾选是学习者自评，不是通过考核。第 1 课也保留待验证状态，不因继续学习而自动标记完成。</p>
+<p><strong>下一课：</strong> 模块 0 · 第 3 课《数系的扩展：自然数、整数、有理数、无理数、实数与复数》。将从现实计算为什么需要负数、分数、无理数和虚数出发，理解各类数如何逐层扩展。</p></section>
+<p><a href="00-01-numbers-units-number-line.html">← 上一课</a> · <a href="../math_foundations_full_course.html">返回课程总目录</a></p><p class="footnote">学习自评仅保存在当前浏览器；不保证跨设备同步。公式及示例为本课教学推演。</p></main><script>(()=>{
+const $=id=>document.getElementById(id),buttons=[...$("bits").querySelectorAll("button")];
+function bitRender(){let value=0;const active=[];buttons.forEach(b=>{const on=b.getAttribute("aria-pressed")==="true";b.querySelector("strong").textContent=on?"1":"0";if(on){const w=Number(b.dataset.weight);value+=w;active.push(w);}});$("bit-result").textContent=buttons.map(b=>b.querySelector("strong").textContent).join("")+"₂ = "+(active.join(" + ")||"0")+" = "+value+"₁₀ = "+value.toString(16).toUpperCase().padStart(2,"0")+"₁₆";}
+buttons.forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));bitRender();}));
+$("bit-reset").addEventListener("click",()=>{buttons.forEach(b=>b.setAttribute("aria-pressed",String((13 & Number(b.dataset.weight))!==0)));bitRender();});bitRender();
+const symbols="0123456789ABCDEF";
+function convert(n,b){let rows=[],out=[];do{const q=Math.floor(n/b),r=n%b;rows.push([n,b,q,r+" / "+symbols[r]]);out.push(symbols[r]);n=q;}while(n>0);return {value:out.reverse().join(""),rows};}
+function update(e){if(e)e.preventDefault();const raw=$("decimal").value,n=Number(raw),base=Number($("base").value),tbody=$("division");tbody.replaceChildren();if(raw.trim()===""||!Number.isInteger(n)||n<0||n>65535){$("base-result").textContent="请输入 0 到 65535 的整数。";return;}const r=convert(n,base);$("base-result").textContent=n+"（十进制） = "+r.value+"（"+base+" 进制）；还原验证："+parseInt(r.value,base);r.rows.forEach(row=>{const tr=document.createElement("tr");row.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});tbody.append(tr);});}
+$("base-form").addEventListener("submit",update);$("base").addEventListener("change",update);update();
+const key="math-foundations-00-02-self-check-v1",checks=[...document.querySelectorAll(".self-check")];let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]");}catch{}checks.forEach((c,i)=>{c.checked=saved[i]===true;c.addEventListener("change",()=>{try{localStorage.setItem(key,JSON.stringify(checks.map(x=>x.checked)));}catch{}});});
+})();</script><script defer src="../../assets/lesson-navigation.js"></script></body></html>
