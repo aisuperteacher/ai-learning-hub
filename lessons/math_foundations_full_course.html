@@ -37,10 +37,7 @@ nav[aria-label="学习导航"]{display:flex;gap:16px;overflow-x:auto;white-space
 <span class="hub-title">数学基础与函数应用全景课程</span>
 <button type="button" class="hub-complete" hidden>标记学完</button>
 </div>
-<nav aria-label="学习导航">
-<a href="#overview">课程总览</a><a href="#method">七步教学法</a><a href="#roadmap">章节目录</a><a href="#history">历史背景</a><a href="#scenario">生活场景</a><a href="#numbers">数系原理</a><a href="#manual">手算训练</a><a href="#visual">可视化实验</a><a href="#engineering">编程应用</a><a href="#practice">课后练习</a>
-</nav>
-<main>
+<nav aria-label="学习导航"><a href="#overview">课程总览</a><a href="#method">七步教学法</a><a href="#roadmap">12 模块目录</a><a href="#module0">模块 0</a></nav><main>
 <header class="hero" id="overview">
 <div class="eyebrow">从零基础到数学建模与 AI 工程应用 · 全景课程</div>
 <h1>数学基础与函数应用<br>全景课程</h1>
@@ -90,147 +87,12 @@ nav[aria-label="学习导航"]{display:flex;gap:16px;overflow-x:auto;white-space
 <div class="card"><h3>知识地图</h3><ol><li>数字、数量、单位与数轴</li><li>十进制、位值制与其他进制</li><li>自然数、整数、有理数、无理数、实数与复数</li><li>四则运算、运算顺序与估算</li><li>分数、小数、百分比与比例</li><li>负数、绝对值与误差</li><li>幂、平方、立方、根式与科学计数法</li><li>常见计量单位与换算</li><li>有效数字、近似值与浮点数初识</li></ol></div>
 <div class="card"><h3>模块完成标准</h3><ul><li>能区分数值、单位和物理量。</li><li>能处理正数、负数、分数、小数和百分比。</li><li>能换算常见单位并检查量纲。</li><li>能独立手算并解释步骤。</li><li>能用简单程序验证结果。</li></ul></div>
 </div>
+
+<div class="card"><h3>从第一课开始</h3><p>先建立数字、数量、单位和数轴的直觉，再进入进制、代数和函数。</p><p><a class="pill" href="math/00-01-numbers-units-number-line.html">进入第 1 课：数字、数量、单位与数轴 →</a></p></div>
 </section>
 
-<section id="history">
-<span class="section-no">LESSON 00.01 · STEP 01</span><h2>第一课：数字、数量、单位与数轴</h2>
-<h3>历史背景：人类为什么需要数字？</h3>
-<p>数学最初不是从课本里的公式开始的，而是来自计数、测量、交易、土地划分、建筑和天文观测等实际需求。早期计数可以借助手指、石块或刻痕完成。随着交易和管理规模扩大，人们需要更简洁、可复用的符号系统。不同文明发展出不同记数方法，例如古埃及的记数符号、巴比伦的六十进制传统，以及后来广泛传播的印度—阿拉伯数字体系。</p>
-<p>我们今天常用的十进制有十个数字符号：</p><div class="formula mono">0 1 2 3 4 5 6 7 8 9</div>
-<p>十进制是一种位置记数法：同一个数字放在不同位置，代表的数量不同。手指数数可能影响了十进制的普及，但十进制并不是唯一可行的记数系统。</p>
-<h3>为什么需要 0？</h3>
-<p>比较 305 和 35。305 中的 0 表示十位上没有数量，同时占据十位位置，使百位和个位不会混淆。</p>
-<div class="formula mono">305 = 3 × 100 + 0 × 10 + 5 × 1</div>
-<p>零既可以表示数量上的“没有”，也可以在位置记数法中承担占位作用。</p>
-<h3>为什么计算机使用二进制？</h3>
-<p>计算机数字电路容易用两种稳定状态表示信息。我们把它们抽象成 0 和 1，于是可以用二进制表达整数、字符、图像和声音。后续会专门学习二进制、字节、字符编码和数值存储。</p>
-</section>
-
-<section id="scenario">
-<span class="section-no">LESSON 00.01 · STEP 02</span><h2>实际场景：数字本身不够，还需要单位</h2>
-<p>假设一台显示器的商品信息如下：</p>
-<div class="table-scroll"><table><thead><tr><th>属性</th><th>数值</th><th>单位</th></tr></thead><tbody><tr><td>价格</td><td>200</td><td>英镑（GBP）</td></tr><tr><td>屏幕尺寸</td><td>27</td><td>英寸</td></tr><tr><td>重量</td><td>4.5</td><td>千克（kg）</td></tr><tr><td>功率</td><td>200</td><td>瓦（W）</td></tr><tr><td>保修期</td><td>3</td><td>年</td></tr></tbody></table></div>
-<p>这里出现两个 200，但它们不是同一个量：一个是价格，一个是功率。因此不能只写“200”，还要说明它表示什么、使用什么单位。</p>
-<div class="formula">物理量 = 数值 × 单位</div>
-<p>例如 2.5 米表示数值 2.5 与单位米相乘。数值说明多少，单位说明按什么标准测量。</p>
-<div class="card"><h3>场景：两段木材有多长？</h3><p>第一段木材长 2 米，第二段长 30 厘米。不能直接把 2 和 30 相加，因为单位不同。</p><div class="formula mono">2 m = 200 cm</div><div class="formula mono">200 cm + 30 cm = 230 cm = 2.3 m</div><p><strong>规则：</strong>带单位的加减法，先统一单位；乘除法则要同时检查单位的组合是否合理。</p></div>
-</section>
-
-<section id="numbers">
-<span class="section-no">LESSON 00.01 · STEP 03</span><h2>数学原理：数系与位置记数法</h2>
-<div class="table-scroll"><table><thead><tr><th>数系</th><th>含义</th><th>例子</th></tr></thead><tbody>
-<tr><td>自然数 N₀</td><td>本课程约定包含 0 的计数数集</td><td>0、1、2、3……</td></tr>
-<tr><td>整数 Z</td><td>负整数、零和正整数</td><td>−2、−1、0、1、2</td></tr>
-<tr><td>有理数 Q</td><td>可写成 a/b，a、b 为整数且 b≠0</td><td>1/2、−3/4、5、0.25</td></tr>
-<tr><td>无理数</td><td>不能写成两个整数之比</td><td>√2、π、e</td></tr>
-<tr><td>实数 R</td><td>有理数与无理数共同组成</td><td>数轴上的数</td></tr>
-<tr><td>复数 C</td><td>可写成 a + bi，i² = −1</td><td>3 + 2i</td></tr>
-</tbody></table></div>
-<div class="formula mono">N₀ ⊂ Z ⊂ Q ⊂ R ⊂ C</div>
-<p>有些教材把不含 0 的自然数记作 N，所以遇到符号时要先确认教材约定。无理数属于实数，但不属于有理数。复数用于交流电、信号处理和傅里叶变换等领域，本阶段先认识它即可。</p>
-<h3>十进制的位值原理</h3>
-<div class="formula mono">305 = 3 × 10² + 0 × 10¹ + 5 × 10⁰</div>
-<p>从右向左，位权依次是 1、10、100、1000……。这就是十进制的位置记数原理。</p>
-</section>
-
-<section id="manual">
-<span class="section-no">LESSON 00.01 · STEP 04</span><h2>手算训练：不依赖计算器完成计算</h2>
-<div class="card"><h3>例题 A：统一单位后相加</h3><ol><li>1 米 = 100 厘米。</li><li>2 米 = 200 厘米。</li><li>200 + 30 = 230 厘米。</li><li>230 厘米 = 2.3 米。</li></ol></div>
-<div class="card"><h3>例题 B：负数与温度变化</h3><p>早晨 3℃，晚上 −2℃。变化量 = 结束值 − 开始值：</p><div class="formula mono">−2 − 3 = −5</div><p>因此温度下降 5℃。负号表示变化方向。</p></div>
-<div class="card"><h3>例题 C：运算顺序</h3><div class="formula mono">18 − 2 × (3 + 4) + 12 ÷ 3</div><p>先算括号，再算乘除，最后算加减：</p><div class="formula mono">= 18 − 2 × 7 + 4<br>= 18 − 14 + 4<br>= 8</div></div>
-<div class="card"><h3>例题 D：分数通分</h3><div class="formula mono">3/4 + 1/2 = 3/4 + 2/4 = 5/4 = 1.25</div><p>分母不同不能直接把分子、分母分别相加。要先化成相同分母。</p></div>
-<div class="card"><h3>例题 E：账户余额</h3><div class="formula mono">100 − 150 = −50</div><p>结果 −50 表示余额为负 50 元；现实中是否允许出现这个余额取决于账户规则。</p></div>
-</section>
-
-<section id="visual">
-<span class="section-no">LESSON 00.01 · STEP 05</span><h2>可视化实验：数轴与单位换算</h2>
-<p>数轴上越靠右，数越大；越靠左，数越小。0 是正数和负数的分界点，但 0 既不是正数也不是负数。</p>
-<svg class="numberline" viewBox="0 0 700 130" role="img" aria-label="从负三到正三的数轴">
-<path d="M35 55 H665 M655 47 L665 55 L655 63" stroke="#20313c" stroke-width="2" fill="none"/>
-<g stroke="#20313c" stroke-width="1.5" fill="#20313c" font-size="16" text-anchor="middle">
-<path d="M70 45 V65 M170 45 V65 M270 45 V65 M370 42 V68 M470 45 V65 M570 45 V65 M650 45 V65"/>
-<text x="70" y="91">−3</text><text x="170" y="91">−2</text><text x="270" y="91">−1</text><text x="370" y="91">0</text><text x="470" y="91">1</text><text x="570" y="91">2</text><text x="650" y="91">3</text>
-</g><circle cx="170" cy="55" r="7" fill="#225f89"/><circle cx="570" cy="55" r="7" fill="#116e68"/>
-<text x="170" y="27" text-anchor="middle" font-size="13" fill="#225f89">负数</text><text x="570" y="27" text-anchor="middle" font-size="13" fill="#116e68">正数</text>
-</svg>
-<div class="card"><h3>动手：拖动数轴上的位置</h3><label for="number-slider">当前数值：<strong id="number-value">3</strong></label><input id="number-slider" type="range" min="-10" max="10" step="1" value="3" style="display:block;width:100%;margin:12px 0"><div class="result" id="number-description" aria-live="polite">3 是正数，位于 0 的右侧。</div></div>
-<h3>长度单位关系</h3>
-<div class="formula mono">1 km = 1000 m<br>1 m = 100 cm<br>1 cm = 10 mm</div>
-<p>换算时先写出单位关系，再决定乘还是除。不要只凭“看起来应该乘”来记忆。</p>
-<div class="card"><h3>交互实验：长度单位换算器</h3>
-<form id="converter-form">
-<div class="controls">
-<label>输入数值<input id="convert-value" type="number" step="any" value="2.3" required></label>
-<label>原单位<select id="from-unit"><option value="m">米 m</option><option value="km">千米 km</option><option value="cm">厘米 cm</option><option value="mm">毫米 mm</option></select></label>
-<label>目标单位<select id="to-unit"><option value="cm">厘米 cm</option><option value="m" selected>米 m</option><option value="km">千米 km</option><option value="mm">毫米 mm</option></select></label>
-<button class="primary" type="submit">换算</button>
-</div>
-</form><div class="result" id="convert-result" aria-live="polite">2.3 m = 2.3 m</div>
-<p class="footnote">换算关系：先统一到米，再转换到目标单位。结果展示最多保留 8 位小数。</p>
-</div>
-</section>
-
-<section id="patterns">
-<span class="section-no">LESSON 00.01 · STEP 06</span><h2>变化规律：运算、单位与精度</h2>
-<h3>加减法表示位置变化</h3><p>在数轴上，加法可以理解为移动；减法可以理解为比较两个数的差。加上正数向右，加上负数向左；减去负数等价于加上正数。</p>
-<h3>乘法表示重复累加或缩放</h3><div class="formula mono">4 × 3 = 3 + 3 + 3 + 3 = 12</div><p>乘以 2 表示扩大为原来的两倍，乘以 0.5 表示缩小为原来的一半。</p>
-<h3>除法表示平均分配或比率</h3><div class="formula mono">12 ÷ 3 = 4</div><p>12 个物品平均分成 3 份，每份 4 个；也可以理解为 12 中包含 4 个 3。</p>
-<h3>单位也参与运算</h3><div class="formula mono">120 km ÷ 2 h = 60 km/h</div><p>距离除以时间得到速度。单位帮助我们检查公式是否表达了合理的量。</p>
-<h3>近似值与精度</h3><div class="formula mono">1/3 = 0.3333… ≈ 0.33（保留两位小数）</div><p>0.33 是近似表示，不是完全相等。后续学习浮点数时，会解释为什么某些十进制小数不能被二进制浮点数精确表示。</p>
-</section>
-
-<section id="engineering">
-<span class="section-no">LESSON 00.01 · STEP 07</span><h2>工程应用：把计算写成程序</h2>
-<h3>计算机中的数值类型</h3>
-<div class="table-scroll"><table><thead><tr><th>类型</th><th>常见用途</th><th>注意事项</th></tr></thead><tbody><tr><td><code>int</code></td><td>人数、件数、索引</td><td>有取值范围，固定宽度整数可能溢出</td></tr><tr><td><code>float</code></td><td>测量值、科学计算</td><td>可能存在二进制表示误差</td></tr><tr><td><code>Decimal</code></td><td>金额、财务计算</td><td>需要明确精度和舍入规则</td></tr><tr><td><code>complex</code></td><td>信号与工程计算</td><td>包含实部和虚部</td></tr></tbody></table></div>
-<h3>Python：长度换算和金额计算</h3>
-<pre><code>from decimal import Decimal
-
-# 长度换算：统一成米
-wood_a_m = Decimal("2")
-wood_b_cm = Decimal("30")
-total_m = wood_a_m + wood_b_cm / Decimal("100")
-
-# 金额计算：用 Decimal 表示十进制金额
-price = Decimal("49.99")
-quantity = 3
-total_price = price * quantity
-
-print("总长度：", total_m, "m")
-print("总金额：", total_price)</code></pre>
-<div class="callout warm"><strong>工程习惯</strong><ul><li>金额不要随意使用 float 做精确财务计算；优先考虑 Decimal 或以最小货币单位存储的整数，并明确舍入规则。</li><li>单位换算不要只改数字，必须同步改变单位。程序中可以把单位作为明确的数据或类型管理。</li></ul></div>
-<h3>与算法和 AI 的联系</h3>
-<ul><li>数组下标、循环次数和计数通常使用整数。</li><li>数据分析会使用小数、比例、平均值和统计量。</li><li>机器学习模型通常使用浮点数进行矩阵和向量计算。</li><li>损失函数、概率和梯度都依赖准确理解数值、运算和精度。</li></ul>
-</section>
-
-<section id="practice">
-<span class="section-no">练习与检验</span><h2>三圈场景挑战</h2>
-<div class="grid2">
-<div class="card"><h3>第一圈：单一计算</h3><p>一段木材长 2 米，另一段长 30 厘米。计算总长度，并写出单位。</p></div>
-<div class="card"><h3>第二圈：组合决策</h3><p>套餐 A 每月固定 30 英镑，每 GB 3 英镑；套餐 B 每月固定 60 英镑，每 GB 1.5 英镑。列出两种费用表达式，求费用相同的使用量。</p></div>
-<div class="card"><h3>第三圈：工程实现</h3><p>编写长度换算程序，支持米、厘米、毫米转换。要求处理无效输入，并用至少 5 组测试数据验证。</p></div>
-<div class="card"><h3>交付标准</h3><p>不仅给出结果，还要说明为什么选择该运算、单位如何统一、程序如何验证边界。</p></div>
-</div>
-<h2>课后练习</h2>
-<ol>
-<li>把 0、−7、3/4、√2、π、2+3i 分别归类到自然数、整数、有理数、无理数、实数或复数。一个数可以同时属于多个集合。</li>
-<li>计算 2 米 35 厘米 + 1 米 80 厘米，结果用米和厘米分别表示。</li>
-<li>早晨 −4℃，中午 6℃，温度变化了多少摄氏度？</li>
-<li>计算 18 − 2 × (3 + 4) + 12 ÷ 3。</li>
-<li>计算 3/4 + 2/3，并写出通分过程。</li>
-<li>把 2.4 千克换算成克。</li>
-<li>解释为什么 305 和 35 不能因为数字 3、5 相同就视为相同的数量。</li>
-<li>一段程序需要计算商品金额，为什么不建议直接使用普通 float 作为精确财务金额类型？</li>
-</ol>
-<details><summary>查看第 1 题参考答案</summary><div class="detail-content"><ul><li>0：整数、有理数、实数；按本课程约定，属于含 0 的自然数 N₀。</li><li>−7：整数、有理数、实数。</li><li>3/4：有理数、实数。</li><li>√2、π：无理数、实数。</li><li>2+3i：复数，不是实数。</li></ul></div></details>
-<details><summary>查看第 2～6 题参考答案</summary><div class="detail-content"><ol><li>2.35 m + 1.80 m = 4.15 m = 4 m 15 cm。</li><li>6 − (−4) = 10℃，升高 10℃。</li><li>18 − 2 × 7 + 4 = 18 − 14 + 4 = 8。</li><li>3/4 + 2/3 = 9/12 + 8/12 = 17/12 = 1 又 5/12。</li><li>2.4 kg = 2400 g。</li></ol></div></details>
-<details><summary>查看第 7～8 题参考答案</summary><div class="detail-content"><p>305 = 3×100 + 0×10 + 5；35 = 3×10 + 5，数字所在位置不同，位权不同。二进制浮点数不能精确表示所有十进制小数，可能产生舍入误差。金额计算应使用 Decimal 或以最小货币单位存储的整数，并明确舍入规则。</p></div></details>
-<h3>本课掌握标准</h3>
-<ul class="checklist"><li>能解释数字、数值、单位和量的区别。</li><li>能说明自然数、整数、有理数、无理数、实数和复数的关系。</li><li>能独立完成单位统一、负数、分数和四则运算。</li><li>能解释十进制的位值原理以及 0 的占位作用。</li><li>能写出简单程序进行单位换算，并解释精度风险。</li><li>能独立完成三圈场景挑战。</li></ul>
-<div class="callout green"><strong>下一课：十进制、位值制与二进制</strong><p>为什么 305 可以拆成 3×100 + 0×10 + 5？计算机又怎样用 0 和 1 表示数字？</p></div>
-<p class="footnote">阅读完成不等于能力掌握。请先独立完成练习，再对照答案；能解释推导、处理变式并完成程序测试，才算真正掌握。</p>
-</section>
 </main>
+
 <script>
 (function(){
   const slider=document.getElementById('number-slider');
