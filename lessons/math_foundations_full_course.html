@@ -44,7 +44,7 @@ nav[aria-label="学习导航"]{display:flex;gap:16px;overflow-x:auto;white-space
 <p class="lead">从现实问题出发，逐步学会数学表达、公式推导、独立手算、图像理解和编程验证。课程覆盖初中、高中、大学数学，以及算法、机器学习和大模型所需的数学基础。</p>
 <p>学习不以背公式为目标。每个知识点都要回答：为什么需要它、它解决什么问题、公式如何产生、如何手算、图像为什么如此、变化规律是什么，以及怎样用代码验证。</p>
 <div><span class="pill">零基础起步</span><span class="pill">生活决策</span><span class="pill">算法与编程</span><span class="pill">AI 数学</span><span class="pill">七步教学法</span></div>
-<div class="callout green"><strong>当前学习位置：模块 0 · 第 1 课</strong><p>数字、数量、单位与数轴。先建立数学语言，再进入代数、函数、排列组合、微积分和 AI 数学。</p></div>
+<div class="callout green"><strong>当前教学章节：模块 0 · 第 2 课</strong><p>十进制、位值制与二进制。已发布前两课，掌握情况仍需通过练习验证。</p></div>
 </header>
 
 <section id="method">
@@ -88,39 +88,11 @@ nav[aria-label="学习导航"]{display:flex;gap:16px;overflow-x:auto;white-space
 <div class="card"><h3>模块完成标准</h3><ul><li>能区分数值、单位和物理量。</li><li>能处理正数、负数、分数、小数和百分比。</li><li>能换算常见单位并检查量纲。</li><li>能独立手算并解释步骤。</li><li>能用简单程序验证结果。</li></ul></div>
 </div>
 
-<div class="card"><h3>从第一课开始</h3><p>先建立数字、数量、单位和数轴的直觉，再进入进制、代数和函数。</p><p><a class="pill" href="math/00-01-numbers-units-number-line.html">进入第 1 课：数字、数量、单位与数轴 →</a></p></div>
+<div class="card"><h3>模块 0 · 独立章节</h3><p>按顺序学习，每一课独立保存。教材已发布不等于能力已经掌握。</p><p><a class="pill" href="math/00-01-numbers-units-number-line.html">第 1 课：数字、数量、单位与数轴 →</a></p><p><a class="pill" href="math/00-02-place-value-and-binary.html">第 2 课：十进制、位值制与二进制 →</a></p></div>
 </section>
 
 </main>
 
-<script>
-(function(){
-  const slider=document.getElementById('number-slider');
-  const numberValue=document.getElementById('number-value');
-  const numberDescription=document.getElementById('number-description');
-  function updateNumber(){
-    const n=Number(slider.value);
-    numberValue.textContent=String(n);
-    numberDescription.textContent=n>0?n+' 是正数，位于 0 的右侧。':n<0?n+' 是负数，位于 0 的左侧。':'0 既不是正数，也不是负数。';
-  }
-  slider.addEventListener('input',updateNumber);updateNumber();
-  const factors={km:1000,m:1,cm:0.01,mm:0.001};
-  const labels={km:'km',m:'m',cm:'cm',mm:'mm'};
-  const form=document.getElementById('converter-form');
-  const result=document.getElementById('convert-result');
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    const raw=document.getElementById('convert-value').value;
-    const value=Number(raw);
-    const from=document.getElementById('from-unit').value;
-    const to=document.getElementById('to-unit').value;
-    if(raw.trim()===''||!Number.isFinite(value)){result.textContent='请输入有效的有限数值。';return;}
-    const converted=value*factors[from]/factors[to];
-    result.textContent=String(value)+' '+labels[from]+' = '+new Intl.NumberFormat('zh-CN',{maximumFractionDigits:8}).format(converted)+' '+labels[to];
-  });
-  form.dispatchEvent(new Event('submit',{cancelable:true}));
-})();
-</script>
 <script defer src="../assets/lesson-navigation.js"></script>
 </body>
 </html>
