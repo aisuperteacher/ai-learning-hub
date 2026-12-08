@@ -261,5 +261,23 @@
     ],
     "icon": "01",
     "tone": "blue"
+  },
+  {
+    "id": "math-foundations",
+    "title": "数学基础与函数应用全景课程",
+    "category": "数学基础",
+    "desc": "从零基础学习数系、单位、代数、函数、排列组合、微积分、线性代数、概率统计与 AI 数学；结合七步教学法、生活场景、手算和编程验证。",
+    "mode": "全景递进 · 七步教学 · 生活与 AI 应用",
+    "path": "lessons/math_foundations_full_course.html",
+    "tags": [
+      "数学基础",
+      "函数",
+      "排列组合",
+      "微积分",
+      "概率统计",
+      "AI 数学"
+    ],
+    "icon": "M",
+    "tone": "teal"
   }
 ]
